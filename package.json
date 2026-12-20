@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts Surah out/surah_110.mp4",
+    "render": "node scripts/render.mjs",
     "still": "remotion still src/index.ts Surah out/frame.png --frame=60"
   },
   "dependencies": {
