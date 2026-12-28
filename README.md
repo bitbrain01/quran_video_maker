@@ -8,3 +8,6 @@
 ## Mushaf walkthrough layout
 `npm run render -- 113 --mushaf` → `out/surah_113_mushaf.mp4`: the real 15-line Madani page (wide, tilted "web page" window) with the recited verse highlighted, a picture-in-picture close-up camera that pans to it, automatic page turns, and the translation below.
 Page layout data: `public/mushaf/page-001..604.json` (from github.com/zonetecde/mushaf-layout, per-word text with verse locations); `public/mushaf/index.json` is built by `node scripts/build-mushaf-index.mjs`. Check that dataset's license before publishing commercially.
+
+## Reader layout (recommended for YouTube)
+`npm run render -- 113 --reader` → `out/surah_113_reader.mp4`: animated intro title, drifting-glow background, a 3D-tilted browser window with one card per verse (Arabic + translation), gold highlight with light sweep on the verse being recited, a camera that pulls out and pushes in per verse, and a verse progress bar. Optional `backgroundImage` works here too. If a surah's first verse starts with the Bismillah in the JSON, it is shown as its own header above verse 1.

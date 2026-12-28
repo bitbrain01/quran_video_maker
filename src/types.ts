@@ -6,7 +6,9 @@ export type Slide = {
   endTime: number;
 };
 export type SurahData = {
+  surahNumber?: number;
   surahName: string;
+  surahNameArabic?: string;
   totalDuration: number;
   slides: Slide[];
 };

@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition, staticFile} from 'remotion';
 import {Surah} from './Surah';
 import {Mushaf} from './Mushaf';
+import {Reader} from './Reader';
 import type {SurahData, SurahProps} from './types';
 
 const FPS = 30;
@@ -34,6 +35,16 @@ export const Root: React.FC = () => (
   <Composition
     id="Mushaf"
     component={Mushaf}
+    width={1920}
+    height={1080}
+    fps={FPS}
+    durationInFrames={FPS * 40}
+    defaultProps={{...defaultProps, dataFile: 'surah_113.json', audioFile: 'surah_113.wav'}}
+    calculateMetadata={calc}
+  />
+  <Composition
+    id="Reader"
+    component={Reader}
     width={1920}
     height={1080}
     fps={FPS}
