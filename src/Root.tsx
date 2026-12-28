@@ -1,6 +1,7 @@
 import React from 'react';
 import {Composition, staticFile} from 'remotion';
 import {Surah} from './Surah';
+import {Mushaf} from './Mushaf';
 import type {SurahData, SurahProps} from './types';
 
 const FPS = 30;
@@ -13,7 +14,13 @@ const defaultProps: SurahProps = {
   fadeSeconds: 0.4,
 };
 
+const calc = async ({props}: {props: SurahProps}) => {
+  const data: SurahData = await fetch(staticFile(props.dataFile)).then((r) => r.json());
+  return {durationInFrames: Math.ceil(data.totalDuration * FPS)};
+};
+
 export const Root: React.FC = () => (
+  <>
   <Composition
     id="Surah"
     component={Surah}
@@ -22,9 +29,17 @@ export const Root: React.FC = () => (
     fps={FPS}
     durationInFrames={FPS * 40}
     defaultProps={defaultProps}
-    calculateMetadata={async ({props}) => {
-      const data: SurahData = await fetch(staticFile(props.dataFile)).then((r) => r.json());
-      return {durationInFrames: Math.ceil(data.totalDuration * FPS)};
-    }}
+    calculateMetadata={calc}
   />
+  <Composition
+    id="Mushaf"
+    component={Mushaf}
+    width={1920}
+    height={1080}
+    fps={FPS}
+    durationInFrames={FPS * 40}
+    defaultProps={{...defaultProps, dataFile: 'surah_113.json', audioFile: 'surah_113.wav'}}
+    calculateMetadata={calc}
+  />
+  </>
 );
