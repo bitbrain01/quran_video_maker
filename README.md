@@ -11,3 +11,7 @@ Page layout data: `public/mushaf/page-001..604.json` (from github.com/zonetecde/
 
 ## Reader layout (recommended for YouTube)
 `npm run render -- 113 --reader` → `out/surah_113_reader.mp4`: animated intro title, drifting-glow background, a 3D-tilted browser window with one card per verse (Arabic + translation), gold highlight with light sweep on the verse being recited, a camera that pulls out and pushes in per verse, and a verse progress bar. Optional `backgroundImage` works here too. If a surah's first verse starts with the Bismillah in the JSON, it is shown as its own header above verse 1.
+
+## Branding / theme
+`src/theme.ts` holds the colours (taken from `public/logo.png`: deep green, amber gold, white). The Reader uses it for the background, highlight, header and logo watermark/intro. Replace `public/logo.png` and edit `theme.ts` to rebrand.
+JSON format: a slide labelled "Bismillah" (no verse number) is shown as its own gold card; older JSON with the Bismillah merged into verse 1 still works. `public/youtube/` keeps each surah's title/description/tags kit and SRT.

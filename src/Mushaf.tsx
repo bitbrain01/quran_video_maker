@@ -34,7 +34,7 @@ export const Mushaf: React.FC<SurahProps> = ({dataFile, audioFile, backgroundIma
       const data: SurahData = await fetch(staticFile(dataFile)).then((r) => r.json());
       const index: Record<string, number> = await fetch(staticFile('mushaf/index.json')).then((r) => r.json());
       const surah = (data as any).surahNumber as number;
-      const pageOf = data.slides.map((s: any) => index[`${surah}:${s.verseNumber}`]);
+      const pageOf = data.slides.map((s: any) => index[`${surah}:${s.verseNumber ?? (parseInt(String(s.label).replace(/\D/g, ''), 10) || 1)}`]);
       const pages: Record<number, MushafPageData> = {};
       await Promise.all(
         [...new Set(pageOf)].map(async (p) => {
@@ -56,7 +56,7 @@ export const Mushaf: React.FC<SurahProps> = ({dataFile, audioFile, backgroundIma
   let i = slides.findIndex((s) => t >= s.startTime && t < s.endTime);
   if (i < 0) i = slides.length - 1;
   const slide = slides[i];
-  const verse: number = slide.verseNumber;
+  const verse: number = slide.verseNumber ?? (parseInt(String(slide.label).replace(/\D/g, ''), 10) || 1);
   const page = pageOf[i];
 
   // Segment of consecutive slides on the same page (for page-turn timing).
@@ -72,7 +72,7 @@ export const Mushaf: React.FC<SurahProps> = ({dataFile, audioFile, backgroundIma
 
   // Camera: glide from the previous verse's framing when staying on the same page.
   const ext = verseExtent(pages[page], surah, verse);
-  const prevExt = i > 0 && pageOf[i - 1] === page ? verseExtent(pages[page], surah, slides[i - 1].verseNumber) : ext;
+  const prevExt = i > 0 && pageOf[i - 1] === page ? verseExtent(pages[page], surah, (slides[i - 1].verseNumber ?? (parseInt(String(slides[i - 1].label).replace(/\D/g, ''), 10) || 1))) : ext;
   const p = interpolate(t, [slide.startTime, slide.startTime + 0.8], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
   const cam0 = pipCamera(prevExt), cam1 = pipCamera(ext);
   const cam = {s: cam0.s + (cam1.s - cam0.s) * p, ty: cam0.ty + (cam1.ty - cam0.ty) * p};
