@@ -19,6 +19,8 @@ export type SurahProps = {
   audioFile: string;
   /** Optional image in public/ (e.g. "background.jpg"). Empty = gradient only. */
   backgroundImage: string;
+  /** Reader style id from src/styles.ts (default: quranic-night) */
+  style?: string;
   /** Opacity fade duration (seconds) at each slide edge */
   fadeSeconds: number;
 };

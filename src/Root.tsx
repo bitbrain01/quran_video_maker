@@ -12,6 +12,7 @@ const defaultProps: SurahProps = {
   audioFile: 'surah_110.wav',
   // Drop an image into public/ and set its filename here (or in Studio props).
   backgroundImage: '',
+  style: 'quranic-night',
   fadeSeconds: 0.4,
 };
 

@@ -15,3 +15,16 @@ Page layout data: `public/mushaf/page-001..604.json` (from github.com/zonetecde/
 ## Branding / theme
 `src/theme.ts` holds the colours (taken from `public/logo.png`: deep green, amber gold, white). The Reader uses it for the background, highlight, header and logo watermark/intro. Replace `public/logo.png` and edit `theme.ts` to rebrand.
 JSON format: a slide labelled "Bismillah" (no verse number) is shown as its own gold card; older JSON with the Bismillah merged into verse 1 still works. `public/youtube/` keeps each surah's title/description/tags kit and SRT.
+
+## Styles (Reader)
+Pick one with `--style=<id>`; default is `quranic-night`. Definitions live in `src/styles.ts` (colours, window look, 3D camera poses, rack focus, parallax).
+
+| id | look | camera |
+|---|---|---|
+| `quranic-night` **(locked)** | deep green + gold, white cards, tilted browser window | steady, gentle sway |
+| `sand-dawn` | warm sand daylight, deep-green card | orbit: swings around each verse |
+| `emerald-glass` | frosted glass over emerald/blue glow | orbit + roll + dolly, rack focus, parallax |
+| `cinema-minimal` | no frame, verses on near-black with gold lines | slow dolly, strong rack focus |
+
+Examples: `npm run render -- 110 --reader --style=emerald-glass` · quick 18-second preview: add `--frames=240-780`.
+`quranic-night` is locked: don't edit it (copy it to make a new style). Camera poses are per verse `{rotY, rotX, rotZ, dz}` = orbit / tilt / roll / dolly, cycled through the verses and blended smoothly between them.
