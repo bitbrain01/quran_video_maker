@@ -28,3 +28,6 @@ Pick one with `--style=<id>`; default is `quranic-night`. Definitions live in `s
 
 Examples: `npm run render -- 110 --reader --style=emerald-glass` · quick 18-second preview: add `--frames=240-780`.
 `quranic-night` is locked: don't edit it (copy it to make a new style). Camera poses are per verse `{rotY, rotX, rotZ, dz}` = orbit / tilt / roll / dolly, cycled through the verses and blended smoothly between them.
+
+## Vertical (Shorts / Reels)
+Add `--format=vertical` to render 1080x1920: `npm run render -- 110 --reader --style=emerald-glass --format=vertical` → `out/surah_110_reader_emerald-glass_vertical.mp4`. Works with every style (tall window, gentler 3D moves, progress bar kept clear of the bottom UI area).

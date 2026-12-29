@@ -53,5 +53,15 @@ export const Root: React.FC = () => (
     defaultProps={{...defaultProps, dataFile: 'surah_113.json', audioFile: 'surah_113.wav'}}
     calculateMetadata={calc}
   />
+  <Composition
+    id="ReaderVertical"
+    component={Reader}
+    width={1080}
+    height={1920}
+    fps={FPS}
+    durationInFrames={FPS * 40}
+    defaultProps={{...defaultProps, dataFile: 'surah_110.json', audioFile: 'surah_110.wav', style: 'emerald-glass'}}
+    calculateMetadata={calc}
+  />
   </>
 );
