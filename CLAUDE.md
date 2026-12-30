@@ -30,3 +30,10 @@ Surah 110 (new 55.5 s pack): reader quranic-night, emerald-glass, cinema-minimal
 - **Full juz (~30 min, double-speed recitation, translation text only).** Needs: verse-level timestamps for the whole juz (pause detection is unreliable at 2x), Qarai translation text file for those verses, multi-surah JSON (per-slide surah, surah headers + Bismillah), windowed rendering (draw only verses near the active one; measure heights once), chunked rendering + ffmpeg concat (~54,000 frames), shorter camera moves, YouTube chapter timestamps per surah.
 - Vertical Shorts for other surahs; end card; thumbnail; per-surah YouTube kit.
 - User wants more style sets later; add them in `src/styles.ts`.
+
+## Planned: "x100 repetition" videos (the user's best-performing format)
+Short surah / ayah / dua recited 100 times. Only the tilawat audio, Arabic on screen (Amiri, no translation), a counter ("37 / 100", ring or bead row), and a calm matching background.
+- Input: one clean clip of the passage; loop it 100x with an adjustable gap (ffmpeg concat) so the counter changes exactly on each repeat. If the user supplies a finished 100x file, detect repeat boundaries from pauses and verify.
+- Background: procedural animated scenes inside the project (clouds, night sky, light rays, water ripples, particles); real nature footage only if the user uploads clips they own or that are royalty-free (stock sites are blocked here). vidIQ video generation costs credits: only on request.
+- Use the style system in `src/styles.ts`; render long videos in chunks + ffmpeg concat (shared with the juz plan). Optional vertical Shorts cut (e.g. 10 repeats).
+- Planned command: `npm run render -- <clip> --repeat=100`. Open questions for the user: first passage and its recording, gap length, background choice, counter style. Suggested test: Surah Ikhlas.
