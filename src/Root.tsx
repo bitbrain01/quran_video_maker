@@ -71,7 +71,7 @@ export const Root: React.FC = () => (
     height={1080}
     fps={FPS}
     durationInFrames={FPS * 30}
-    defaultProps={{audioFile: 'zikr/_build/nasr_v1_x10.wav', arabic: 'إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ', english: 'When Allah’s help comes with victory,', title: 'Surah An-Nasr · Verse 1', count: 10, clipSeconds: 7.74, gapSeconds: 1.2, leadSeconds: 1.2, tailSeconds: 2.5, style: 'emerald-glass'} as ZikrProps}
+    defaultProps={{audioFile: 'zikr/_build/nasr_x10.wav', segments: [{arabic: 'إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ', english: 'When Allah’s help comes with victory,', start: 0, end: 7.7}], title: 'Surah An-Nasr', count: 10, clipSeconds: 7.7, gapSeconds: 1.4, leadSeconds: 1.2, tailSeconds: 2.5, style: 'emerald-glass', scene: 'mountain-lake'} as ZikrProps}
     calculateMetadata={async ({props}) => ({durationInFrames: Math.ceil(zikrDuration(props as ZikrProps) * FPS)})}
   />
   <Composition
@@ -81,7 +81,7 @@ export const Root: React.FC = () => (
     height={1920}
     fps={FPS}
     durationInFrames={FPS * 30}
-    defaultProps={{audioFile: 'zikr/_build/nasr_v1_x10.wav', arabic: 'إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ', english: 'When Allah’s help comes with victory,', title: 'Surah An-Nasr · Verse 1', count: 10, clipSeconds: 7.74, gapSeconds: 1.2, leadSeconds: 1.2, tailSeconds: 2.5, style: 'emerald-glass'} as ZikrProps}
+    defaultProps={{audioFile: 'zikr/_build/nasr_x10.wav', segments: [{arabic: 'إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ', english: 'When Allah’s help comes with victory,', start: 0, end: 7.7}], title: 'Surah An-Nasr', count: 10, clipSeconds: 7.7, gapSeconds: 1.4, leadSeconds: 1.2, tailSeconds: 2.5, style: 'emerald-glass', scene: 'mountain-lake'} as ZikrProps}
     calculateMetadata={async ({props}) => ({durationInFrames: Math.ceil(zikrDuration(props as ZikrProps) * FPS)})}
   />
   </>

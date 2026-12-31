@@ -33,5 +33,5 @@ Examples: `npm run render -- 110 --reader --style=emerald-glass` · quick 18-sec
 Add `--format=vertical` to render 1080x1920: `npm run render -- 110 --reader --style=emerald-glass --format=vertical` → `out/surah_110_reader_emerald-glass_vertical.mp4`. Works with every style (tall window, gentler 3D moves, progress bar kept clear of the bottom UI area).
 
 ## Zikr / repetition videos
-`npm run zikr -- <name> [--count=100] [--style=emerald-glass] [--format=vertical] [--translation=off] [--frames=a-b]`
-Reads `public/zikr/<name>.json` (title, arabic, english, clipFile, gapSeconds) + the single recitation clip in `public/zikr/`, loops it `count` times with the gap, and renders Arabic + counter ring over an animated night sky → `out/zikr_<name>_x<count>_<style>.mp4`. Test clip: `nasr_v1` (Surah 110 verse 1, Arabic only).
+`npm run zikr -- <name> [--count=100] [--scene=night-sky|mountain-lake|dawn-clouds] [--style=emerald-glass] [--format=vertical] [--translation=off] [--bismillah=on] [--frames=a-b]`
+Reads `public/zikr/<name>.json`. With `source` + `verses` (from/to in seconds) it cuts the Arabic-only parts out of a recording (e.g. `surah_110.wav`, which also holds the English voice), joins them into one repeat of the whole surah, loops it `count` times with the gap, and renders the verses (active one glows), a counter ring, an animated scene and slow camera moves. Example: `public/zikr/nasr.json`. Raw renders are large (~190 MB for 5 min); re-encode with `ffmpeg -crf 30 -maxrate 3500k` before sharing. ~4 min of render per minute of video.

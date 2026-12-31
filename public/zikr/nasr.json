@@ -1,0 +1,38 @@
+{
+  "title": "Surah An-Nasr",
+  "source": "surah_110.wav",
+  "includeBismillah": false,
+  "verseGapSeconds": 0.55,
+  "gapSeconds": 1.4,
+  "verses": [
+    {
+      "label": "Bismillah",
+      "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+      "english": "In the Name of Allah, the All-beneficent, the All-merciful.",
+      "from": 0.0,
+      "to": 5.12,
+      "bismillah": true
+    },
+    {
+      "label": "1",
+      "arabic": "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ",
+      "english": "When Allah’s help comes with victory,",
+      "from": 10.28,
+      "to": 18.02
+    },
+    {
+      "label": "2",
+      "arabic": "وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا",
+      "english": "and you see the people entering Allah’s religion in throngs,",
+      "from": 21.5,
+      "to": 31.85
+    },
+    {
+      "label": "3",
+      "arabic": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا",
+      "english": "celebrate the praise of your Lord, and plead to Him for forgiveness. Indeed, He is all-clement.",
+      "from": 37.03,
+      "to": 47.46
+    }
+  ]
+}
