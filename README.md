@@ -31,3 +31,7 @@ Examples: `npm run render -- 110 --reader --style=emerald-glass` · quick 18-sec
 
 ## Vertical (Shorts / Reels)
 Add `--format=vertical` to render 1080x1920: `npm run render -- 110 --reader --style=emerald-glass --format=vertical` → `out/surah_110_reader_emerald-glass_vertical.mp4`. Works with every style (tall window, gentler 3D moves, progress bar kept clear of the bottom UI area).
+
+## Zikr / repetition videos
+`npm run zikr -- <name> [--count=100] [--style=emerald-glass] [--format=vertical] [--translation=off] [--frames=a-b]`
+Reads `public/zikr/<name>.json` (title, arabic, english, clipFile, gapSeconds) + the single recitation clip in `public/zikr/`, loops it `count` times with the gap, and renders Arabic + counter ring over an animated night sky → `out/zikr_<name>_x<count>_<style>.mp4`. Test clip: `nasr_v1` (Surah 110 verse 1, Arabic only).

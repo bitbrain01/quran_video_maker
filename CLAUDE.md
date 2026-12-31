@@ -36,7 +36,7 @@ Short surah / ayah / dua recited 100 times. Only the tilawat audio, Arabic on sc
 - Input: one clean clip of the passage; loop it 100x with an adjustable gap (ffmpeg concat) so the counter changes exactly on each repeat. If the user supplies a finished 100x file, detect repeat boundaries from pauses and verify.
 - Background: procedural animated scenes inside the project (clouds, night sky, light rays, water ripples, particles); real nature footage only if the user uploads clips they own or that are royalty-free (stock sites are blocked here). vidIQ video generation costs credits: only on request.
 - Use the style system in `src/styles.ts`; render long videos in chunks + ffmpeg concat (shared with the juz plan). Optional vertical Shorts cut (e.g. 10 repeats).
-- Planned command: `npm run render -- <clip> --repeat=100`. Open questions for the user: first passage and its recording, gap length, background choice, counter style. Suggested test: Surah Ikhlas.
+- BUILT (first version): `npm run zikr -- <name> --count=100` (see README); config in public/zikr/<name>.json. Not yet built: alternate backgrounds, chunked rendering for 1000x. Open questions for the user: first passage and its recording, gap length, background choice, counter style. Suggested test: Surah Ikhlas.
 
 ## Three video formats (user's definition, corrected)
 1. **Surah-wise Reader (BUILT):** audio has BOTH Arabic tilawat and English translation voice per verse; screen shows Arabic + English text. Each verse's time window must cover both voices.

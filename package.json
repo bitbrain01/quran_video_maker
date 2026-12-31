@@ -5,7 +5,8 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "render": "node scripts/render.mjs",
-    "still": "remotion still src/index.ts Surah out/frame.png --frame=60"
+    "still": "remotion still src/index.ts Surah out/frame.png --frame=60",
+    "zikr": "node scripts/render-zikr.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.250",
